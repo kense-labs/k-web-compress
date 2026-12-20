@@ -17,5 +17,16 @@ fn main() {
     // 03: exact min_bytes boundary compresses
     let r3 = web_compress::encode_body("zstd", "text/html", 256, 256);
     assert(r3.ok && r3.compressed && r3.encoding == 3);
+    // diagnostic coverage
+    assert(web_compress::compress_diagnostic(0) == "ok");
+    assert(web_compress::compress_diagnostic(1) == "invalid_body_or_threshold");
+    assert(web_compress::compress_diagnostic(2) == "not_acceptable_encoding");
+    assert(web_compress::compress_diagnostic(99) == "unknown_compress_error");
+    assert(web_compress::compress_diagnostic(-1) == "unknown_compress_error");
+    // edge coverage
+    let e3 = web_compress::encode_body("gzip, identity;q=0", "image/png", 1024, 256);
+    assert(!e3.ok && e3.rc == 2);
+    let r4 = web_compress::encode_body("gzip;q=0x, br;foo=1", "text/html", 1024, 256);
+    assert(r4.ok && r4.compressed && r4.encoding == 2);
     print("E2E OK");
 }

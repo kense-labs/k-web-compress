@@ -1,6 +1,6 @@
 package {
     name = "web_compress"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0451 K 响应压缩 (网络服务 / 服务框架)"
