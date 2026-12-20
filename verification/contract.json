@@ -1,0 +1,8 @@
+{
+  "scope": "HTTP 响应压缩协商与编码决策：解析 Accept-Encoding 质量权重 (br/zstd/gzip/identity)、MIME 可压缩过滤与最小阈值判断。",
+  "domain": "Accept-Encoding 权重、MIME 类型、正文大小阈值与禁止压缩编码组合。",
+  "mutant": [
+    "body_len < min_bytes",
+    "body_len <= min_bytes"
+  ]
+}
