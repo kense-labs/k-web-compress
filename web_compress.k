@@ -1,6 +1,6 @@
 namespace web_compress;
 import std;
-import .internal.core;
+import .internal.web_compress_core;
 
 // Encoding IDs: 0=identity, 1=gzip, 2=br, 3=zstd
 struct CompressPlan {
@@ -27,10 +27,10 @@ fn encode_body(
     if body_len < 0 || min_bytes < 0 {
         return CompressPlan { ok: false, rc: 1, .. };
     }
-    let q_zstd = core::parse_q(accept_encoding, "zstd");
-    let q_br = core::parse_q(accept_encoding, "br");
-    let q_gzip = core::parse_q(accept_encoding, "gzip");
-    let q_id = core::parse_q(accept_encoding, "identity");
+    let q_zstd = web_compress_core::parse_q(accept_encoding, "zstd");
+    let q_br = web_compress_core::parse_q(accept_encoding, "br");
+    let q_gzip = web_compress_core::parse_q(accept_encoding, "gzip");
+    let q_id = web_compress_core::parse_q(accept_encoding, "identity");
 
     var best_enc: i64 = 0;
     var best_q:   i64 = if q_id >= 0 { q_id } else { 1 };
@@ -41,7 +41,7 @@ fn encode_body(
     if best_enc == 0 && q_id == 0 {
         return CompressPlan { ok: false, rc: 2, .. };
     }
-    if !core::is_compressible_mime(content_type) || body_len < min_bytes || best_enc == 0 {
+    if !web_compress_core::is_compressible_mime(content_type) || body_len < min_bytes || best_enc == 0 {
         if q_id == 0 {
             return CompressPlan { ok: false, rc: 2, .. };
         }

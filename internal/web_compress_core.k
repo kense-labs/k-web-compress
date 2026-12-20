@@ -1,4 +1,4 @@
-namespace core;
+namespace web_compress_core;
 import std;
 
 fn is_compressible_mime(mime: const u8[:]) -> bool {
