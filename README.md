@@ -1,6 +1,6 @@
 # k-web-compress
 
-K0451 · 响应压缩 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0451 · 响应压缩 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 HTTP 响应压缩协商与编码决策：解析 Accept-Encoding 质量权重 (br/zstd/gzip/identity)、MIME 可压缩过滤与最小阈值判断。
 
@@ -11,7 +11,7 @@ HTTP 响应压缩协商与编码决策：解析 Accept-Encoding 质量权重 (br
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import web_compress;`：
 
 ```sh
-k add kense-labs/k-web-compress --version "^0.1.0"
+k add kense-labs/k-web-compress --version "^0.1.1"
 k lock
 k audit
 ```
