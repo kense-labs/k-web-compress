@@ -11,14 +11,14 @@ struct CompressPlan {
     vary_accept_encoding: bool = false,
 }
 
-fn compress_diagnostic(rc: i64) -> const u8[:] {
+inline fn compress_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_body_or_threshold"; }
     if rc == 2 { return "not_acceptable_encoding"; }
     return "unknown_compress_error";
 }
 
-fn encode_body(
+inline fn encode_body(
     accept_encoding: const u8[:],
     content_type:    const u8[:],
     body_len:        i64,
