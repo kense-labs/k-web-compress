@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `02b138c2df4e856b68ee4a09de04cc4ab364a44c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `1c01d5c6434408ced976ecbfe63bc74d71688cfa`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为HTTP 响应压缩协商与编码决策：解析 Accept-Encoding 质量权重 (br/zstd/gzip/identity)、MIME 可压缩过滤与最小阈值判断。
 - [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 18 个，为假的有 14 个。
 - 输入边界为Accept-Encoding 权重、MIME 类型、正文大小阈值与禁止压缩编码组合。
